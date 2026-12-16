@@ -5,14 +5,15 @@
 {language: Croatian (Kajkavian)}
 {key: G minor}
 {tempo: ♪ ≈ 190}
-{rhythm: Aksak 5/8}
+{rhythm: Aksak 5/8, three times, then 3}
 {rhythm_meter: 5/8}
-{rhythm_grouping: 2+3}
+{rhythm_grouping: 2+3 2+3 2+3 3}
+{rhythm_cycle: 5/8 x 3 + 3/8 = 18 eighths}
 {rhythm_cell: 8}
-{rhythm_cells: D - D - -}
+{rhythm_cells: D - D - - D - D - - D - D - - D D D}
 {rhythm_tempo: ♪ ≈ 190}
-{rhythm_mpa: the same 2+3 frame as MPA Academy TR13 Baiduska (5/16): D - T - -}
-{rhythm_confidence: five eighths per bar confirmed by the recording; the order 2+3 and the strokes inside the bar to be confirmed by the professor}
+{rhythm_mpa: the 2+3 frame of MPA Academy TR13 Baiduska (5/16: D - T - -), played three times, then a closing group of three}
+{rhythm_confidence: Marko's count (one two, one two three, three times, then one two three once; 18 beats) is the rule and the closing three is part of the cycle, not an intro. The last three strokes D D D are an inference: Marko to confirm (one accent and two touches would be D - -). The strokes inside the 2+3 groups are to be confirmed by the professor.}
 {rhythm_evidence: Demucs drums stem 1:40-3:40: gaps between Dum strokes in eighths (0.315 s) alternate 2 and 3 (66 gaps of 3, 61 of 2, few others); a Dum opens both groups, light strokes in between. Which group comes first is not audible from the drums alone; 2+3 follows the rehearsal count.}
 {melody_info: label=not transcribed yet (the voice is not separable on the rehearsal recording)  ·  write it in by ear; section=1; lines=1; clef=treble; fifths=-2; time=5/8; grouping=2+3; tempo=♪ ≈ 190; status=not_transcribed; confidence=none; source=pYIN on the Demucs and the Resolve vocal stems gave only fragments (D4, G4, F4, Bb3)}
 {confidence: medium}

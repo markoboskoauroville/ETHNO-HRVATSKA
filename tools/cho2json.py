@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LISTS = {'arr': 'arrangement', 'note': 'notes', 'evidence': 'evidence', 'uncertain': 'uncertain', 'image': 'images', 'play': 'play'}
 SCALARS = ['number', 'slug', 'title', 'subtitle', 'language', 'key', 'tempo', 'rhythm', 'scale', 'confidence', 'chord_source', 'audio']
 CHORD = re.compile(r'\[([~^]?)([^\]]+)\]')
-RHYTHM_KEYS = ['rhythm_meter', 'rhythm_grouping', 'rhythm_cell', 'rhythm_cells', 'rhythm_tempo', 'rhythm_instrument',
+RHYTHM_KEYS = ['rhythm_cycle', 'rhythm_meter', 'rhythm_grouping', 'rhythm_cell', 'rhythm_cells', 'rhythm_tempo', 'rhythm_instrument',
                'rhythm_mpa', 'rhythm_practice', 'rhythm_confidence', 'rhythm_evidence']
 SYLLABLE = {'D': 'DUM', 'T': 'TAK', 'K': 'KA', 'P': 'PA', '-': '–', '.': ''}
 TOKEN = re.compile(r'^(?:\[([^\]]+)\])?(~)?([A-Ga-g][#bdn]?\d|R):(\d+)(?::(.*))?$')
@@ -45,12 +45,14 @@ def build_rhythm(name, d, path):
         events.append({'beat': round(1 + i * quarters, 4), 'value': f'1/{cell}', 'stroke': '' if c == '.' else c,
                        'syllable': SYLLABLE[c], 'accent': c in 'DTKP'})
     n, den = (int(v) for v in d['rhythm_meter'].split('/'))
-    if abs(len(cells) * quarters - n * 4 / den) > 1e-6:
+    if not d.get('rhythm_cycle') and abs(len(cells) * quarters - n * 4 / den) > 1e-6:
         raise SystemExit(f'{path}: {len(cells)} cells of 1/{cell} do not fill {d["rhythm_meter"]}')
     r = {'name': name, 'instrument': d.get('rhythm_instrument', 'Frame drum (bendir, daf, riq)'),
          'meter': d['rhythm_meter'], 'grouping': d.get('rhythm_grouping', ''), 'cell': cell,
          'tempo': d.get('rhythm_tempo', ''), 'cells': ['' if c == '.' else c for c in cells],
          'syllables': [SYLLABLE[c] for c in cells], 'events': events}
+    if d.get('rhythm_cycle'):
+        r['cycle'] = d['rhythm_cycle']
     for k in ('mpa', 'practice', 'confidence', 'evidence'):
         if d.get('rhythm_' + k):
             r[k] = d['rhythm_' + k]

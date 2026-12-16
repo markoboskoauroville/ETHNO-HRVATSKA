@@ -187,7 +187,7 @@ Available height = (footer − 16) − content top − play block − form block
 | `name` | Official name: `"Malfouf"`, `"Aksak 5/8"`, `"Triple meter"`, `"Huayno"`. |
 | `instrument` | `"Frame drum (bendir, daf, riq)"`. The box says FRAME DRUM. |
 | `meter`, `grouping` | Time signature and its groups (`"3+3+2"` in cells; may be empty). |
-| `cell` | Note value of one cell: 16, 8 or 4. The cells fill exactly one bar. |
+| `cell` | Note value of one cell: 16, 8 or 4. The cells fill exactly one bar, unless `cycle` is present: then they are the whole cycle (song 03: 5/8 three times, then 3/8, 18 cells) and `cycle` says how it is built. |
 | `tempo` | `"♩ ≈ 95"`. |
 | `cells` | MPA Academy strokes, one per cell: `D` Dum, `T` Tak, `K` Ka, `P` Pa, `-` touch (ghost note, a sound), `""` silence. |
 | `syllables` | Spoken names: DUM, TAK, KA, PA, `–` (touch), `""`. |
